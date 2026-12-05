@@ -3,6 +3,8 @@ package accounts
 import (
 	"bytes"
 	"context"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -27,6 +29,10 @@ import (
 // The last is not a stub. A self hoster running on a LAN has nowhere to send
 // mail, and a deployment that cannot deliver a link should say so out loud
 // rather than accept a login nobody can complete.
+
+// smtpRootCAs verifies the SMTP server's certificate after STARTTLS; nil means
+// the system roots. Tests point it at their own certificate.
+var smtpRootCAs *x509.CertPool
 
 func newSender(cfg config.Config, logger *slog.Logger, publicURL string) *mailSender {
 	return &mailSender{cfg: cfg, log: logger, base: publicURL}
@@ -98,6 +104,14 @@ func (m *mailSender) sendMessage(dest, subject, body string) error {
 	defer client.Close()
 	if err := client.Hello("localhost"); err != nil {
 		return fmt.Errorf("smtp hello: %w", err)
+	}
+	// Port 587 providers (Gmail included) refuse a login until the connection
+	// is upgraded, and the credentials must never cross it in plain text.
+	if ok, _ := client.Extension("STARTTLS"); ok {
+		tlsCfg := &tls.Config{ServerName: m.cfg.SMTPHost, RootCAs: smtpRootCAs}
+		if err := client.StartTLS(tlsCfg); err != nil {
+			return fmt.Errorf("smtp starttls: %w", err)
+		}
 	}
 	if auth != nil {
 		if err := client.Auth(auth); err != nil {
