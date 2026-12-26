@@ -1,3 +1,5 @@
+[![View Agentic Trajectory Atrain](https://img.shields.io/badge/View%20Agentic%20Trajectory-Atrain-4f7cff?style=for-the-badge)](https://liyu1981.github.io/atrain/app/r?repo=github.com/liyu1981/tabverse&ref=HEAD)
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/liyu1981/tabverse/main/doc/tabverse-website/static/img/tabverse-feature-1.png" alt="Tabverse's sidebar: the current tabverse, saved tabverses and omni search" width="480" style="box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); border-radius: 12px;">
 </p>

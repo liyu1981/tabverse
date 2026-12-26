@@ -48,3 +48,9 @@ server/.env
 # because biome reads this file, ignoring it here is also what keeps its
 # malformed JSON cache lines out of `format:check` and `lint:check`.
 .oj-cache/
+
+# atrain local state
+/.atrain/
+*.db-wal
+*.db-shm
+
