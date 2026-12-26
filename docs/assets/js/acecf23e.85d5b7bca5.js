@@ -1,0 +1,1 @@
+"use strict";(globalThis.rspackChunktabverse_website||=[]).push([[220],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/tabverse/blog","blogTitle":"Blog","authorsListPath":"/tabverse/blog/authors"}')}}]);
