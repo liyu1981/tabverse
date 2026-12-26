@@ -1,3 +1,13 @@
 allowBuilds:
   "@parcel/watcher": true
   core-js: true
+
+# Patched versions of transitive dependencies (dependabot alerts against the
+# workspace's lockfile; pnpm 12 reads these settings here, not from
+# package.json's "pnpm" field).
+overrides:
+  # domutils < 4.1.0 has denial-of-service advisories (GHSA family fixed in
+  # 4.1.0). css-select 7 already requires ^4.0.2; the override is for
+  # htmlparser2 10, which declares ^3.2.2 but only re-exports getFeed/DomUtils
+  # from it - its parse path never calls into domutils.
+  domutils: ^4.1.2

@@ -137,9 +137,12 @@ jobs:
 
       # Two lockfiles: the workspace's for the console, and the website's own
       # workspace for the docs - they are separate installs by design.
+      # 26 for the docs: Docusaurus 4 checks its engines requirement at
+      # startup (node >=26.15.1) and refuses to build otherwise; the console
+      # and the Go steps are fine with it too.
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 26
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml

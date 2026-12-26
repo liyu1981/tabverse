@@ -11,3 +11,16 @@ overrides:
   serialize-javascript: ^7.1.3
   tinypool: ^2.1.2
   uuid: ^11.1.1
+  # parse5 < 8.1.0 has a denial-of-service advisory (GHSA-wp8c-jm64-5g84,
+  # CVE-2026-133245). The only 7.x consumer left is plugin-content-blog, which
+  # calls parse()/serialize() from CommonJS; parse5 8 is ESM-only, and Node's
+  # require(esm) covers that (no top-level await).
+  parse5: ^8.1.1
+  # css-what and domutils carry denial-of-service advisories fixed in 8.1.0
+  # and 4.1.0. They reach the tree only through svgo - an optional dependency
+  # of cssnano's postcss-svgo and an optional peer of minimizer-webpack-plugin
+  # - and neither runs in this site's Rspack build. css-select 5.2.2, their
+  # only consumer, keeps working: css-what 7 was a re-release of 6.2, and the
+  # ESM-only 8/4 majors load through Node's require(esm) (no top-level await).
+  css-what: ^8.1.0
+  domutils: ^4.1.2
